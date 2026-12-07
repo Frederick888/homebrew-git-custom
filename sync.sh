@@ -3,7 +3,8 @@
 set -eo pipefail
 shopt -s inherit_errexit
 
-function cleanup() {
+function cleanup()
+{
   rm -rf ./homebrew-core
 }
 
