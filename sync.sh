@@ -43,6 +43,11 @@ do
     printf 'Ignoring commit %s as it appears to be a bottle update\n' "$commit"
     continue
   fi
-  git -C ./homebrew-core show "$commit" -- ./Formula/git.rb ./Formula/g/git.rb | sed 's/git.rb/git-custom.rb/g' | git apply -C1
-  printf '%s\n' "$commit" | tee ./homebrew_core_commit
+  if git -C ./homebrew-core show "$commit" -- ./Formula/git.rb ./Formula/g/git.rb | sed 's/git.rb/git-custom.rb/g' | git apply -C1
+  then
+    printf '%s\n' "$commit" | tee ./homebrew_core_commit
+  else
+    printf 'Failed to apply %s\n' "$commit"
+    exit 0
+  fi
 done
