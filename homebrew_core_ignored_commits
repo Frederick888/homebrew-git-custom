@@ -2,3 +2,4 @@
 b4bd0ea26ae9b6ad4adb2b5846d063e9f71d96ac  # added arm64_linux bottle
 24141c7e1b7dba7fd612fd0bd3596ea790fed91c  # no_autobump, applied manually
 720af38f701def8cbea86cbfb070ab67432a4fd1  # Zsh completion, we use the one from Zsh itself
+c3feeab64a5b0ed3cd9de6ab9b7e88aa450ae4c5  # added manifest_sha256 to bottle block
