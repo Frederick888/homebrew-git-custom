@@ -6,6 +6,9 @@ shopt -s inherit_errexit
 function cleanup()
 {
   rm -rf ./homebrew-core
+  # Restore depends_on bash
+  awk '{ print } /^  depends_on "pkgconf" => :build$/ { print "  depends_on \"bash\"" }' ./Formula/g/git-custom.rb >./Formula/g/git-custom.rb.tmp
+  mv ./Formula/g/git-custom.rb.tmp ./Formula/g/git-custom.rb
 }
 
 trap cleanup EXIT
@@ -30,6 +33,10 @@ done < <(
 )
 
 printf 'Applying commits %s\n' "${commits[*]}"
+
+# Remove depends_on bash, which stops some depends_on patches from being applied
+grep -v -x -F '  depends_on "bash"' ./Formula/g/git-custom.rb >./Formula/g/git-custom.rb.tmp
+mv ./Formula/g/git-custom.rb.tmp ./Formula/g/git-custom.rb
 
 for commit in "${commits[@]}"
 do
